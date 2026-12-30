@@ -1,0 +1,60 @@
+/* Plainsum components. Every value that carries meaning comes from tokens.css. */
+.ps-button, .ps-field input, .ps-stepper button { font: inherit; }
+.ps-button:focus-visible, .ps-stepper button:focus-visible { outline: 3px solid var(--color-action); outline-offset: 3px; }
+
+/* 1. Button */
+.ps-button { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; padding: var(--space-2) var(--space-6); border: 2px solid var(--color-action); border-radius: var(--radius-control); background: var(--color-action); color: var(--color-on-action); font-weight: 700; text-decoration: none; cursor: pointer; transition: background var(--motion-quick), border-color var(--motion-quick); }
+.ps-button:hover { border-color: var(--color-action-hover); background: var(--color-action-hover); }
+.ps-button--quiet { background: transparent; color: var(--color-action); }
+.ps-button--quiet:hover { background: var(--color-surface-sunk); color: var(--color-action); border-color: var(--color-action); }
+.ps-button:disabled { border-color: var(--color-line); background: var(--color-line); color: var(--color-text-quiet); cursor: not-allowed; }
+.ps-button--wide { width: 100%; }
+
+/* 2. Money field */
+.ps-field { display: grid; gap: var(--space-1); }
+.ps-field label { font-weight: 700; }
+.ps-field__help { margin: 0; color: var(--color-text-quiet); font-size: var(--text-small); }
+.ps-field__box { display: flex; min-height: 3rem; align-items: center; margin-top: var(--space-1); border: 1px solid var(--color-control-edge); border-radius: var(--radius-control); background: var(--color-surface); }
+.ps-field__box:focus-within { outline: 3px solid var(--color-action); outline-offset: 1px; }
+.ps-field__box span { padding-inline: var(--space-3); color: var(--color-text-quiet); }
+.ps-field input { width: 100%; min-width: 0; min-height: 2.875rem; padding: 0; border: 0; outline: 0; background: none; color: var(--color-text); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.ps-field__error { margin: var(--space-1) 0 0; color: var(--color-critical); font-size: var(--text-small); font-weight: 700; }
+.ps-field__error:empty { display: none; }
+.ps-field:has([aria-invalid="true"]) .ps-field__box { border: 2px solid var(--color-critical); }
+
+/* 3. Stepper */
+.ps-stepper { display: inline-grid; grid-template-columns: 3rem 3.5rem 3rem; align-items: center; border: 1px solid var(--color-control-edge); border-radius: var(--radius-control); text-align: center; }
+.ps-stepper button { height: 3rem; border: 0; border-radius: calc(var(--radius-control) - 1px); background: var(--color-surface-sunk); color: var(--color-action); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.ps-stepper button:disabled { color: var(--color-control-edge); cursor: not-allowed; }
+.ps-stepper output { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 4. Status */
+.ps-status { display: inline-flex; align-items: center; gap: var(--space-2); padding: .125rem var(--space-2); border-radius: var(--radius-control); background: var(--color-surface-sunk); color: var(--color-text); font-size: var(--text-small); font-weight: 700; white-space: nowrap; }
+.ps-status svg { width: .875rem; height: .875rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ps-status--started { background: var(--color-caution-soft); color: var(--color-on-caution); }
+.ps-status--done { background: var(--color-positive-soft); color: var(--color-on-positive); }
+
+/* 5. Notice */
+.ps-notice { padding: var(--space-4); border-radius: var(--radius-control); background: var(--color-surface-sunk); color: var(--color-text); }
+.ps-notice > * { margin: 0; }
+.ps-notice strong { display: block; }
+.ps-notice--caution { background: var(--color-caution-soft); color: var(--color-on-caution); }
+.ps-notice--critical { background: var(--color-critical-soft); color: var(--color-on-critical); }
+
+/* 6. Plan choice */
+.ps-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-4); margin: 0; padding: 0; border: 0; }
+.ps-plans legend { margin-bottom: var(--space-3); padding: 0; font-weight: 700; }
+.ps-plan { display: block; overflow: hidden; border: 1px solid var(--color-control-edge); border-radius: var(--radius-card); background: var(--color-surface); cursor: pointer; }
+.ps-plan__name { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); font-weight: 700; }
+.ps-plan input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--color-action); }
+.ps-plan__facts { display: grid; gap: var(--space-2); padding: var(--space-4); }
+.ps-plan__facts > span { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); color: var(--color-text-quiet); }
+.ps-plan__facts b { color: var(--color-text); font-variant-numeric: tabular-nums; }
+.ps-plan__facts > .ps-plan__lead { display: block; }
+.ps-plan__lead b { display: block; font-size: var(--text-heading); line-height: 1.15; }
+.ps-plan:hover .ps-plan__name { background: var(--color-surface-sunk); }
+.ps-plan:has(input:checked) { border-color: var(--color-action); box-shadow: 0 0 0 1px var(--color-action); }
+.ps-plan:has(input:checked) .ps-plan__name { background: var(--color-highlight); color: var(--color-on-highlight); }
+.ps-plan:has(input:checked) input { accent-color: var(--color-on-highlight); }
+.ps-plan:has(input:focus-visible) { outline: 3px solid var(--color-action); outline-offset: 3px; }
+.ps-plan input:focus-visible { outline: none; }

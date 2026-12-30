@@ -1,0 +1,51 @@
+/* Layout for the documentation page only. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-surface); color: var(--color-text); font: 400 var(--text-body)/1.5 var(--font); }
+a { color: var(--color-action); }
+a:focus-visible, select:focus-visible { outline: 3px solid var(--color-action); outline-offset: 3px; }
+h1, h2, h3, p, ul { margin: 0; }
+h2 { font-size: var(--text-heading); line-height: 1.15; }
+h3 { font-size: var(--text-title); line-height: 1.25; }
+code { font-size: .9em; }
+.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); padding-block: var(--space-4); }
+.top b { font-size: var(--text-title); }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-6); margin-right: auto; }
+.top nav a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+.top select { min-height: 2.75rem; margin-left: var(--space-2); padding-inline: var(--space-2); border: 1px solid var(--color-control-edge); border-radius: var(--radius-control); background: var(--color-surface); color: inherit; font: inherit; }
+
+.intro { background: var(--color-surface-sunk); }
+.intro .wrap { display: grid; grid-template-columns: 1fr minmax(0, 25rem); align-items: center; gap: var(--space-12); padding-block: var(--space-12); }
+.intro h1 { max-width: 14ch; font-size: clamp(2.5rem, 5.5vw, 4.25rem); font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.intro .wrap > div:first-child p { max-width: 44ch; margin-top: var(--space-6); }
+.intro .wrap > div:first-child .fine { color: var(--color-text-quiet); font-size: var(--text-small); }
+.example { display: grid; gap: var(--space-6); padding: var(--space-6); border-radius: var(--radius-card); background: var(--color-surface); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+
+main > section:not(.intro) { padding-top: var(--space-20); }
+main > section:last-child { padding-bottom: var(--space-20); }
+.lede { max-width: 60ch; margin-top: var(--space-3); color: var(--color-text-quiet); }
+.pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-3); margin-top: var(--space-8); }
+.pair { display: flex; min-height: 8rem; flex-direction: column; justify-content: space-between; padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-control); }
+.pair b { font-size: var(--text-title); }
+.pair small { display: block; font-size: var(--text-small); }
+.type-row { display: grid; grid-template-columns: 11rem 1fr; align-items: baseline; gap: var(--space-4); padding-block: var(--space-4); border-bottom: 1px solid var(--color-line); }
+.type-row small, .space-row small { color: var(--color-text-quiet); font-size: var(--text-small); }
+.space-row { display: grid; grid-template-columns: 11rem 1fr; align-items: center; gap: var(--space-4); margin-top: var(--space-2); }
+.space-row i { display: block; height: 1rem; background: var(--color-action); }
+.component { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-8); padding-block: var(--space-12); border-bottom: 1px solid var(--color-line); }
+.component:last-child { border: 0; }
+.component > div:first-child p { max-width: 42ch; margin-top: var(--space-2); color: var(--color-text-quiet); }
+.stage { display: flex; flex-wrap: wrap; align-items: start; gap: var(--space-4); }
+.stage > .ps-field { flex: 1 1 15rem; }
+.stack { display: grid; width: 100%; gap: var(--space-3); }
+.ps-plans { width: 100%; }
+@media (max-width: 48rem) {
+  .intro .wrap, .component { grid-template-columns: minmax(0, 1fr); }
+  .intro .wrap { gap: var(--space-8); }
+  .component { gap: var(--space-6); padding-block: var(--space-8); }
+  .type-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .space-row { grid-template-columns: 6rem 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { *, html { scroll-behavior: auto; transition: none !important; } }
